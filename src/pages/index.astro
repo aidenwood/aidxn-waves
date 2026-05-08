@@ -1,0 +1,20 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ToolHeader from '../components/ToolHeader.tsx';
+import ToolFooter from '../components/ToolFooter.tsx';
+import WaveGenerator from '../components/WaveGenerator.tsx';
+
+const TOOL_NAME = 'SVG Wave Generator';
+const TOOL_DESCRIPTION = 'Generate beautiful SVG wave dividers and blob shapes for your website sections — free, customizable, no sign-up required.';
+const GITHUB_URL = 'https://github.com/aidenwood/aidxn-waves';
+---
+
+<ToolLayout title={`${TOOL_NAME} — Free SVG Wave & Blob Generator | Aidxn Design`} description={TOOL_DESCRIPTION}>
+  <ToolHeader client:load toolName={TOOL_NAME} />
+
+  <main class="mx-auto w-full max-w-[1920px] px-5 py-12 md:px-10 lg:px-16">
+    <WaveGenerator client:load />
+  </main>
+
+  <ToolFooter client:load toolName={TOOL_NAME} githubUrl={GITHUB_URL} />
+</ToolLayout>
